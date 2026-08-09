@@ -1,0 +1,11 @@
+{
+  "name": "image-size",
+  "version": "99.0.0-academic-paper-ppt.1",
+  "private": true,
+  "description": "PNG-only compatibility adapter for the pinned PptxGenJS runtime",
+  "license": "MIT",
+  "main": "index.cjs",
+  "exports": {
+    ".": "./index.cjs"
+  }
+}

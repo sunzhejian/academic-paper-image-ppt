@@ -1,0 +1,53 @@
+name: validate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: ${{ matrix.os }} / Node.js 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os:
+          - ubuntu-latest
+          - windows-latest
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: skill/package-lock.json
+
+      - name: Install locked Skill dependencies
+        run: npm --prefix skill ci
+
+      - name: Run npm tests
+        run: npm --prefix skill test
+
+      - name: Audit production dependencies
+        run: npm --prefix skill audit --omit=dev
+
+      - name: Portable Skill and JavaScript quick validation
+        run: |
+          node --check skill/scripts/validate_run.mjs
+          node --check skill/scripts/assemble_editable_deck.mjs
+          node tools/public_sanity_check.mjs
+
+      - name: Verify public dependency boundary
+        shell: bash
+        run: |
+          npm --prefix skill ls pptxgenjs@4.0.1 --depth=0
+          forbidden='@oai/'"artifact-tool"
+          if git grep -n -I "$forbidden"; then
+            echo 'Forbidden private assembly dependency found.' >&2
+            exit 1
+          fi

@@ -1,0 +1,74 @@
+# OS and editors
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.swp
+*.swo
+*~
+.idea/
+.vscode/
+.codex_tmp/
+artifact-workspace/
+
+# Dependencies and test output
+**/node_modules/
+coverage/
+.nyc_output/
+*.log
+npm-debug.log*
+
+# Environment files and credentials
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.p12
+*.pfx
+*.crt
+*.cer
+*.cookie
+_credentials/
+
+# Task runs and generated decks
+run/
+runs/
+output/
+outputs/
+deliver/
+tmp/
+temp/
+*.ppt
+*.pptx
+*.pdf
+*.doc
+*.docx
+~$*
+
+# Generated preview outputs outside the public showcase
+slide-*.png
+theme-*-browser.png
+montage*.png
+
+# Run manifests can contain private source names and provenance
+source-notes.txt
+input-manifest.json
+imagegen-manifest.json
+asset-manifest.json
+deck-spec.json
+evidence.json
+state.json
+qa-ledger.txt
+
+# Run-owned directories
+inputs/
+generated/
+previews/
+preview-prompts/
+assets/
+render/
+final/
+
+# Public, reviewed showcase assets remain tracked
+!showcase/
+!showcase/*.svg

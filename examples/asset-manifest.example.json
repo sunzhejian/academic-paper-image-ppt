@@ -1,0 +1,10 @@
+[
+  {
+    "id": "figure-01",
+    "kind": "strict_figure",
+    "file": "assets/figure-01.png",
+    "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "source_input_id": "figure-source-01",
+    "alt": "Figure 1 from the authorized paper"
+  }
+]

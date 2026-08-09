@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Four academic presentation themes</title>
+  <desc id="desc">Generic theme audition for Glacier Blue, Sage Green, Burgundy Sand and Indigo Violet.</desc>
+  <rect width="1600" height="900" rx="28" fill="#F3F4F6"/>
+  <text x="70" y="78" font-family="Inter, Microsoft YaHei, sans-serif" font-size="40" font-weight="700" fill="#20242A">四套可比较的学术视觉系统</text>
+  <text x="70" y="118" font-family="Inter, sans-serif" font-size="22" fill="#667085">Theme-system schematic · four audition directions</text>
+  <g transform="translate(70 165)" font-family="Inter, Microsoft YaHei, sans-serif">
+    <g>
+      <rect width="700" height="280" rx="24" fill="#FFFFFF" stroke="#103A5C" stroke-width="3"/>
+      <rect width="700" height="48" rx="24" fill="#103A5C"/><rect y="30" width="700" height="18" fill="#103A5C"/>
+      <text x="32" y="34" font-size="22" font-weight="700" fill="#FFFFFF">01 Glacier Blue / 冰川蓝</text>
+      <rect x="35" y="85" width="255" height="145" rx="12" fill="#EAF6FB"/>
+      <line x1="330" y1="100" x2="650" y2="100" stroke="#0EA5C6" stroke-width="8"/>
+      <line x1="330" y1="140" x2="585" y2="140" stroke="#9BC7D8" stroke-width="5"/>
+      <line x1="330" y1="180" x2="620" y2="180" stroke="#9BC7D8" stroke-width="5"/>
+      <circle cx="162" cy="157" r="50" fill="none" stroke="#0EA5C6" stroke-width="10"/>
+    </g>
+    <g transform="translate(760 0)">
+      <rect width="700" height="280" rx="24" fill="#FCFAF2" stroke="#315B45" stroke-width="3"/>
+      <rect width="700" height="48" rx="24" fill="#315B45"/><rect y="30" width="700" height="18" fill="#315B45"/>
+      <text x="32" y="34" font-size="22" font-weight="700" fill="#FFFFFF">02 Sage Green / 鼠尾草绿</text>
+      <path d="M60 225C170 80 270 250 380 105S585 210 650 85" fill="none" stroke="#75A58B" stroke-width="10"/>
+      <circle cx="120" cy="175" r="16" fill="#315B45"/><circle cx="300" cy="185" r="16" fill="#315B45"/><circle cx="455" cy="150" r="16" fill="#315B45"/><circle cx="620" cy="115" r="16" fill="#315B45"/>
+    </g>
+    <g transform="translate(0 340)">
+      <rect width="700" height="280" rx="24" fill="#F7F3EC" stroke="#741F32" stroke-width="3"/>
+      <path d="M0 0h310l-65 280H0z" fill="#741F32"/>
+      <text x="32" y="48" font-size="22" font-weight="700" fill="#FFFFFF">03 Burgundy Sand / 酒红沙金</text>
+      <line x1="350" y1="82" x2="650" y2="82" stroke="#C6A56A" stroke-width="7"/>
+      <rect x="350" y="115" width="125" height="105" rx="12" fill="#EEE5D8"/>
+      <rect x="492" y="115" width="158" height="105" rx="12" fill="#FFFFFF" stroke="#C6A56A" stroke-width="3"/>
+      <text x="55" y="125" font-size="34" font-weight="700" fill="#FFFFFF">Evidence</text>
+      <text x="55" y="165" font-size="20" fill="#E9D7B6">Journal Club</text>
+    </g>
+    <g transform="translate(760 340)">
+      <rect width="700" height="280" rx="24" fill="#F4F2F8" stroke="#343A78" stroke-width="3"/>
+      <rect width="700" height="48" rx="24" fill="#343A78"/><rect y="30" width="700" height="18" fill="#343A78"/>
+      <text x="32" y="34" font-size="22" font-weight="700" fill="#FFFFFF">04 Indigo Violet / 靛青紫</text>
+      <g fill="#8077B8">
+        <circle cx="120" cy="145" r="40"/><circle cx="250" cy="205" r="32"/><circle cx="390" cy="125" r="46"/><circle cx="555" cy="190" r="38"/>
+      </g>
+      <g stroke="#343A78" stroke-width="7"><line x1="150" y1="155" x2="220" y2="190"/><line x1="280" y1="190" x2="350" y2="145"/><line x1="435" y1="140" x2="520" y2="180"/></g>
+    </g>
+  </g>
+</svg>

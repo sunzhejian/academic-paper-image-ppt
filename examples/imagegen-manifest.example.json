@@ -1,0 +1,58 @@
+[
+  {
+    "kind": "preview",
+    "id": "theme-01",
+    "backend": "agent image backend",
+    "tool_name": "image_gen",
+    "model_requested": "gpt-image-2",
+    "model_reported": null,
+    "mode": "generate",
+    "prompt_file": "preview-prompts/theme-01.txt",
+    "input_ids": ["paper-01"],
+    "generated_source": "generated/theme-01.png",
+    "copied_to": "previews/theme-01.png",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+  },
+  {
+    "kind": "preview",
+    "id": "theme-02",
+    "backend": "agent image backend",
+    "tool_name": "image_gen",
+    "model_requested": "gpt-image-2",
+    "model_reported": null,
+    "mode": "generate",
+    "prompt_file": "preview-prompts/theme-02.txt",
+    "input_ids": ["paper-01"],
+    "generated_source": "generated/theme-02.png",
+    "copied_to": "previews/theme-02.png",
+    "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+  },
+  {
+    "kind": "preview",
+    "id": "theme-03",
+    "backend": "agent image backend",
+    "tool_name": "image_gen",
+    "model_requested": "gpt-image-2",
+    "model_reported": null,
+    "mode": "generate",
+    "prompt_file": "preview-prompts/theme-03.txt",
+    "input_ids": ["paper-01"],
+    "generated_source": "generated/theme-03.png",
+    "copied_to": "previews/theme-03.png",
+    "sha256": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc"
+  },
+  {
+    "kind": "preview",
+    "id": "theme-04",
+    "backend": "agent image backend",
+    "tool_name": "image_gen",
+    "model_requested": "gpt-image-2",
+    "model_reported": null,
+    "mode": "generate",
+    "prompt_file": "preview-prompts/theme-04.txt",
+    "input_ids": ["paper-01"],
+    "generated_source": "generated/theme-04.png",
+    "copied_to": "previews/theme-04.png",
+    "sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+  }
+]

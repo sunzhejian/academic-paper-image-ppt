@@ -1,0 +1,22 @@
+{
+  "name": "academic-paper-editable-ppt-runtime",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test ../tests/validate_run.test.mjs ../tests/assemble_editable_deck.test.mjs ../tests/image_size_safe.test.mjs"
+  },
+  "dependencies": {
+    "image-size": "file:vendor/image-size-safe",
+    "pptxgenjs": "4.0.1"
+  },
+  "overrides": {
+    "pptxgenjs": {
+      "image-size": "$image-size"
+    }
+  }
+}

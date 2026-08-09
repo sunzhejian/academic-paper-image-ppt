@@ -1,0 +1,35 @@
+[
+  {
+    "claim_id": "claim-001",
+    "claim": "The source reports a treatment response of 0.42.",
+    "kind": "reported",
+    "source_id": "paper-01",
+    "page": 3,
+    "figure_or_table": "Figure 1",
+    "value": 0.42,
+    "unit": null,
+    "derivation": null
+  },
+  {
+    "claim_id": "claim-002",
+    "claim": "The source reports a control response of 0.31.",
+    "kind": "reported",
+    "source_id": "paper-01",
+    "page": 3,
+    "figure_or_table": "Figure 1",
+    "value": 0.31,
+    "unit": null,
+    "derivation": null
+  },
+  {
+    "claim_id": "claim-003",
+    "claim": "The proposed mechanism is a presentation-level synthesis.",
+    "kind": "interpretation",
+    "source_id": "paper-01",
+    "page": 8,
+    "figure_or_table": "Discussion",
+    "value": null,
+    "unit": null,
+    "derivation": "Interpretive synthesis; not an author-reported result"
+  }
+]

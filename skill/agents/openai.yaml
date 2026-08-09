@@ -1,0 +1,4 @@
+interface:
+  display_name: "Academic Paper Editable PPT"
+  short_description: "Four style previews, then an editable academic PPTX"
+  default_prompt: "Use $academic-paper-image-ppt to turn my uploaded paper into four academic style previews, wait for my selection, then build a source-grounded editable PPTX."

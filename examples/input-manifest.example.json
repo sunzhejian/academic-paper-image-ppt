@@ -1,0 +1,16 @@
+[
+  {
+    "id": "paper-01",
+    "kind": "paper",
+    "file": "inputs/paper.pdf",
+    "sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+    "label": "Primary paper"
+  },
+  {
+    "id": "figure-source-01",
+    "kind": "strict_figure_source",
+    "file": "inputs/figure-01.png",
+    "sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+    "label": "Figure 1 source"
+  }
+]
