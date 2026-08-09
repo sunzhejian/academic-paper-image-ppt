@@ -67,6 +67,24 @@ test("refuses overwrite by default and permits --force for a regular run-owned f
   assert.equal(result.output_relative, "final/deck.pptx");
 });
 
+test("accepts an absolute output under a lexical run alias after realpath canonicalization", async (t) => {
+  const { root } = await makeRun(t);
+  const aliasParent = await fs.mkdtemp(path.join(os.tmpdir(), "academic-ppt-alias-"));
+  t.after(async () => fs.rm(aliasParent, { recursive: true, force: true }));
+  const alias = path.join(aliasParent, "run-alias");
+  try {
+    await fs.symlink(root, alias, process.platform === "win32" ? "junction" : "dir");
+  } catch (error) {
+    if (["EPERM", "EACCES", "ENOTSUP"].includes(error?.code)) {
+      t.skip(`Run aliases are unavailable: ${error.code}`);
+      return;
+    }
+    throw error;
+  }
+  const result = await assembleEditableDeck({ run: alias, out: path.join(alias, "final", "deck.pptx") });
+  assert.equal(result.output_relative, "final/deck.pptx");
+});
+
 test("contains outputs under final and rejects URI, unsafe names, and paths outside the run", async (t) => {
   const { root } = await makeRun(t);
   await assert.rejects(assembleEditableDeck({ run: root, out: "deck.pptx" }), /final\/ folder/);

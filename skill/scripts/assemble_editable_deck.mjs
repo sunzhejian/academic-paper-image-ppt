@@ -55,7 +55,7 @@ async function ensureContainedDirectory(runRoot, relativeDirectory) {
   return current;
 }
 
-async function resolveOutput(runRoot, requestedOutput) {
+async function resolveOutput(runRoot, requestedOutput, requestedRunRoot = runRoot) {
   if (typeof requestedOutput !== "string" || requestedOutput.trim() === "") throw new Error("Output must be a non-empty path");
   if (requestedOutput.trim() !== requestedOutput) throw new Error("Output must not contain leading or trailing whitespace");
   if (/^[a-z][a-z0-9+.-]*:/i.test(requestedOutput) && !/^[A-Za-z]:[\\/]/.test(requestedOutput)) {
@@ -64,7 +64,18 @@ async function resolveOutput(runRoot, requestedOutput) {
   if (!path.isAbsolute(requestedOutput) && (path.win32.isAbsolute(requestedOutput) || /^[A-Za-z]:/.test(requestedOutput))) {
     throw new Error("Output uses a foreign or drive-relative absolute path");
   }
-  const lexical = path.isAbsolute(requestedOutput) ? path.resolve(requestedOutput) : path.resolve(runRoot, requestedOutput);
+  let lexical;
+  if (path.isAbsolute(requestedOutput)) {
+    const absoluteOutput = path.resolve(requestedOutput);
+    const lexicalRunRoot = path.resolve(requestedRunRoot);
+    let relativeFromRun;
+    if (isWithin(lexicalRunRoot, absoluteOutput)) relativeFromRun = path.relative(lexicalRunRoot, absoluteOutput);
+    else if (isWithin(runRoot, absoluteOutput)) relativeFromRun = path.relative(runRoot, absoluteOutput);
+    else throw new Error("Output must remain inside the run directory");
+    lexical = path.resolve(runRoot, relativeFromRun);
+  } else {
+    lexical = path.resolve(runRoot, requestedOutput);
+  }
   if (!isWithin(runRoot, lexical)) throw new Error("Output must remain inside the run directory");
 
   const relative = path.relative(runRoot, lexical);
@@ -285,7 +296,7 @@ function addElement(slide, element, theme, assets, pptx) {
 export async function assembleEditableDeck({ run, out, force = false }) {
   const validation = await validateRun(run, "assemble", { includeData: true });
   const { root: runRoot, state, stateFile, spec, inputs, assets } = validation.data;
-  const { output, relative: relativeOutput } = await resolveOutput(runRoot, out);
+  const { output, relative: relativeOutput } = await resolveOutput(runRoot, out, path.resolve(run));
   await assertWritableOutput(output, force);
   const assetSnapshots = await snapshotAssets(assets);
 
